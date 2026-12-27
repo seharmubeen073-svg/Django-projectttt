@@ -1,0 +1,43 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Us</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>My Store</h2>
+
+        <div>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'shop' %}">Shop</a>
+            <a href="{% url 'products' %}">Products</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <h1>About Our Store</h1>
+
+    <p>Welcome to My Store!</p>
+
+    <p>
+        Our store provides beautiful and useful products
+        at affordable prices.
+    </p>
+
+    <h2>Why Choose Us?</h2>
+
+    <p>Quality Products</p>
+    <p>Affordable Prices</p>
+    <p>Good Customer Service</p>
+
+    <br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>

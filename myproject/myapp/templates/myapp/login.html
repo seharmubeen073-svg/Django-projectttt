@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - My Store</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+</head>
+<body>
+
+    <h1>Login to My Store</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            <label>Username:</label><br>
+            <input type="text" name="username" required>
+        </p>
+
+        <p>
+            <label>Password:</label><br>
+            <input type="password" name="password" required>
+        </p>
+
+        <button type="submit">Login</button>
+    </form>
+
+    {% if form.errors %}
+        <p style="color: red;">Invalid username or password.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>

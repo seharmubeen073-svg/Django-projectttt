@@ -1,0 +1,56 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Products</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+</head>
+<body>
+
+    <h1>Our Products</h1>
+
+    <a href="{% url 'home' %}">Home</a>
+
+    <hr>
+
+    <h2>Search Products</h2>
+
+    <form method="GET">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search product name..."
+            value="{{ search_query }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    {% for product in products %}
+
+        <h2>{{ product.name }}</h2>
+
+        <p>Price: Rs. {{ product.price }}</p>
+
+        <p>{{ product.description }}</p>
+
+        {% if product.image %}
+            <img src="{{ product.image.url }}"
+                 width="180"
+                 alt="{{ product.name }}">
+        {% endif %}
+
+        <hr>
+
+    {% empty %}
+
+        <p>No products found.</p>
+
+    {% endfor %}
+
+    <a href="{% url 'add_product' %}">Add New Product</a>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Products Store</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>My Store</h2>
+
+        <div>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'shop' %}">Shop</a>
+            <a href="{% url 'products' %}">Products</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to My Store!</h1>
+        <p>Find your favourite products at affordable prices.</p>
+        <a href="{% url 'shop' %}">Shop Now</a>
+    </section>
+
+    <h2>Welcome to Our Online Store</h2>
+    <p>We offer beautiful and useful products for everyone.</p>
+
+    <a href="{% url 'products' %}">View All Products</a>
+
+    <br><br>
+
+    <a href="{% url 'add_product' %}">Add New Product</a>
+
+    <footer class="footer">
+        <p>© 2026 My Store. All Rights Reserved.</p>
+        <p>Thank you for visiting our store!</p>
+    </footer>
+
+</body>
+</html>

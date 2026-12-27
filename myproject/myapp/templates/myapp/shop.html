@@ -1,0 +1,35 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Shop</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+</head>
+<body>
+
+    <h1>Welcome to My Shop</h1>
+    <p>Explore our amazing products!</p>
+
+    <a href="{% url 'home' %}">Home</a>
+
+    <hr>
+
+    {% for product in products %}
+        <h2>{{ product.name }}</h2>
+        <p>Price: Rs. {{ product.price }}</p>
+        <p>{{ product.description }}</p>
+
+        {% if product.image %}
+            <img src="{{ product.image.url }}"
+                 width="180"
+                 alt="{{ product.name }}">
+        {% endif %}
+
+        <hr>
+    {% empty %}
+        <p>No products available yet.</p>
+    {% endfor %}
+
+</body>
+</html>
